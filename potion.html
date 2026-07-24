@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potion Factory: Elemental Alchemist Idle - Complete Developer GDD & Master Roadmap</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Highlight.js for Lua syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/tokyo-night-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/lua.min.js"></script>
+    <!-- Mermaid.js for diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #0c0e14;
+            --card-bg: #161926;
+            --card-inner: #1e2235;
+            --accent-purple: #a855f7;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-glow: rgba(168, 85, 247, 0.2);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #272c40;
+            --code-bg: #11131f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.75;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 40px var(--accent-glow);
+        }
+
+        .header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 32px;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c084fc, #3b82f6, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .meta-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(168, 85, 247, 0.12);
+            color: #d8b4fe;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .tag-green {
+            background: rgba(16, 185, 129, 0.12);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .tag-blue {
+            background: rgba(59, 130, 246, 0.12);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 48px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #a7f3d0;
+            margin-top: 28px;
+            margin-bottom: 14px;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-top: 18px;
+            margin-bottom: 10px;
+        }
+
+        p, li {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #ffffff;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            background: var(--code-bg);
+            color: #f472b6;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.88em;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        pre {
+            background: var(--code-bg) !important;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            overflow-x: auto;
+            margin: 24px 0;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        pre code {
+            background: transparent !important;
+            padding: 0;
+            color: inherit;
+            border: none;
+        }
+
+        .mermaid {
+            background: var(--code-bg);
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            margin: 28px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 28px 0;
+            background: var(--code-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: #1c2033;
+            color: #ffffff;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.05em;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .callout {
+            background: rgba(59, 130, 246, 0.08);
+            border-left: 4px solid var(--accent-blue);
+            padding: 18px 24px;
+            border-radius: 0 12px 12px 0;
+            margin: 24px 0;
+        }
+
+        .callout-amber {
+            background: rgba(245, 158, 11, 0.08);
+            border-left: 4px solid var(--accent-amber);
+        }
+
+        .callout p {
+            margin: 0;
+            color: #93c5fd;
+        }
+
+        .callout-amber p {
+            color: #fde68a;
+        }
+
+        /* Roadmap Section Accordion & Checkboxes */
+        .roadmap-week {
+            background: var(--card-inner);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .week-header {
+            background: #23283e;
+            padding: 20px 24px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .week-header:hover {
+            background: #2a304b;
+        }
+
+        .week-content {
+            padding: 24px;
+        }
+
+        .day-box {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+        }
+
+        .day-box:last-child {
+            margin-bottom: 0;
+        }
+
+        .day-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-list {
+            list-style: none;
+            margin-left: 0;
+            margin-bottom: 0;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .task-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .task-item input[type="checkbox"] {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #64748b;
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+            margin-top: 4px;
+            position: relative;
+            background: #0f111a;
+            transition: all 0.2s ease;
+        }
+
+        .task-item input[type="checkbox"]:checked {
+            background: var(--accent-purple);
+            border-color: var(--accent-purple);
+        }
+
+        .task-item input[type="checkbox"]:checked::after {
+            content: '✓';
+            position: absolute;
+            color: #white;
+            font-size: 13px;
+            font-weight: bold;
+            top: -2px;
+            left: 3px;
+        }
+
+        .task-item label {
+            cursor: pointer;
+            color: #cbd5e1;
+            font-size: 0.96rem;
+            flex: 1;
+        }
+
+        .task-item input[type="checkbox"]:checked + label {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <h1>🧪 Potion Factory: Elemental Alchemist Idle</h1>
+        <p class="subtitle">Complete Master Game Design Document & Day-by-Day Developer Roadmap</p>
+        <div class="meta-tags">
+            <span class="tag">Platform: Roblox</span>
+            <span class="tag tag-blue">Genre: Idle Crafting / Tycoon</span>
+            <span class="tag tag-green">Timeline: 6 Weeks (42 Days)</span>
+            <span class="tag">Stack: Luau / Knit / ProfileService</span>
+        </div>
+    </div>
+
+    <!-- Section 1 -->
+    <h2>1. Executive Overview & Core Game Loop</h2>
+    <p><strong>Potion Factory</strong> combines the viral retention loop of Roblox tycoons (extractors, conveyers, upgrades) with deep incremental mechanics (crafting discovery, potion masteries, celestial skill trees, familiar pets, and server-wide mega events).</p>
+
+    <div class="mermaid">
+    flowchart TD
+        A["1. EXTRACT BASE ELEMENTS<br/>(Manual Extraction & Auto Mines)"] --> B["2. AUTOMATED DISTILLATION<br/>(Conveyors & Distillers -> Cauldrons)"]
+        B --> C["3. BREW & DISCOVER POTIONS<br/>(Recipe Matching, Sludge vs Success)"]
+        C --> D["4. SELL / CONTRIBUTE / TRADE<br/>(Monarch Gold, Server Mega Cauldron, Plaza)"]
+        D --> E["5. REBIRTH & CELESTIAL TREE<br/>(Gain Essence -> Unlock Automation Perks)"]
+        E --> A
+    </div>
+
+    <!-- Section 2 -->
+    <h2>2. Deep System Specifications</h2>
+    
+    <h3>2.1 Elemental Extractors</h3>
+    <p>Players manage 5 base elemental nodes plus 1 secret tier:</p>
+    <ul>
+        <li><strong>T1 Fire Crystal:</strong> Base yield = 1 Fire/sec</li>
+        <li><strong>T2 Frost Crystal:</strong> Base yield = 0.5 Frost/sec</li>
+        <li><strong>T3 Earth Crystal:</strong> Base yield = 0.2 Earth/sec</li>
+        <li><strong>T4 Lightning Crystal:</strong> Base yield = 0.1 Lightning/sec</li>
+        <li><strong>T5 Void Crystal:</strong> Base yield = 0.02 Void/sec</li>
+        <li><strong>T6 Astral Shard (Secret):</strong> Unlocked only via Rebirth Tree.</li>
+    </ul>
+
+    <div class="callout">
+        <p><strong>Production Math Formula:</strong><br>
+        <code>FinalRate = (BaseRate * ExtractorLevelMult * CelestialSkillMult * PetBonusMult * ServerEventMult)</code></p>
+    </div>
+
+    <h3>2.2 Cauldron & Recipe Discovery Engine</h3>
+    <ul>
+        <li><strong>Brewing Slots:</strong> Base = 2. Upgradable up to 8 (Rebirths & Gamepasses).</li>
+        <li><strong>Brewing Duration:</strong> Base = 10 seconds per batch. Reduced by Cauldron Upgrades & Pet Speed stats.</li>
+        <li><strong>Discovery RNG:</strong> If a player inputs a combination they haven't unlocked yet:
+            <ul>
+                <li>If combination matches a real recipe: <strong>100% Success & Recipe Unlocked permanently!</strong> (Triggers discovery VFX + Server broadcast).</li>
+                <li>If combination does NOT match a recipe: <strong>Yields Alchemic Sludge</strong> (Can be sold for 10% Elixir).</li>
+            </ul>
+        </li>
+        <li><strong>Potion Mastery (Tiers 1–10):</strong> Crafting a potion 10/25/50/100 times levels up its Mastery, granting permanent +10% sell value per level for that specific potion.</li>
+    </ul>
+
+    <h3>2.3 Server-Wide Mega Cauldron (CCU Driver)</h3>
+    <p>Located at the center of the server map. Demands a rotating server contribution goal (e.g. <em>"Donate 2,500 Frostfire Elixirs"</em>).</p>
+    <ul>
+        <li><strong>25% Milestone:</strong> +1.5x Brewing Speed for all players on the server (10 mins).</li>
+        <li><strong>50% Milestone:</strong> +2x Gold Multiplier for all players on the server (15 mins).</li>
+        <li><strong>100% Milestone:</strong> 🌟 <strong>SUPER LUCK FRENZY</strong> (+5x Shiny Potion & Shiny Pet Hatch Chance for 20 mins!).</li>
+    </ul>
+
+    <h3>2.4 Rebirth & Celestial Skill Tree</h3>
+    <p>Rebirth resets Gold and Extractor Levels, granting <strong>Celestial Essence</strong> based on total lifetime Gold earned:</p>
+    <div class="callout callout-amber">
+        <p><code>CelestialEssenceEarned = math.floor((LifetimeGold / 1000000) ^ 0.6)</code></p>
+    </div>
+    <p><strong>Skill Tree Nodes:</strong></p>
+    <ol>
+        <li><strong>Branch A (Automation):</strong> Auto-Dumping, Auto-Selling Sludge, Auto-Brewing queue.</li>
+        <li><strong>Branch B (Alchemy):</strong> Unlocks 3 & 4 ingredient recipes, reduces sludge chance.</li>
+        <li><strong>Branch C (Capacity):</strong> Adds +1 brewing slot per node.</li>
+        <li><strong>Branch D (Efficiency):</strong> -15% Extractor cost, +25% Conveyor speed.</li>
+    </ol>
+
+    <!-- Section 3 -->
+    <h2>3. Data Architecture & DataStore Schema</h2>
+    <p>Must be implemented using <strong>ProfileService</strong> or <strong>ReplicaService</strong> for session locking and dupe protection.</p>
+
+    <pre><code class="language-lua">-- ServerScriptService/Server/Data/PlayerDataTemplate.lua
+local PlayerDataTemplate = {
+    DataVersion = 1,
+    Currencies = {
+        Gold = 0,
+        Elixir = 0,
+        CelestialEssence = 0,
+        Gems = 0, -- Premium / Event Currency
+    },
+    Stats = {
+        TotalRebirths = 0,
+        RecipesDiscovered = 0,
+        PotionsBrewed = 0,
+        PlayTimeSeconds = 0,
+    },
+    BaseExtractors = {
+        FireTier = 1,
+        FrostTier = 0,
+        EarthTier = 0,
+        LightningTier = 0,
+        VoidTier = 0,
+    },
+    UnlockedRecipes = {
+        -- Example: ["FlameElixir_T1"] = { MasteryLevel = 2, TimesBrewed = 35 }
+    },
+    CelestialTreeNodes = {
+        -- Example: ["AutoBrew_1"] = true, ["SlotExpand_1"] = true
+    },
+    Inventory = {
+        Elements = {
+            Fire = 0,
+            Frost = 0,
+            Earth = 0,
+            Lightning = 0,
+            Void = 0,
+        },
+        Potions = {
+            -- { UUID = "p123", RecipeID = "FlameElixir_T1", Quality = "Normal" }
+        },
+        Familiars = {
+            -- { UUID = "pet1", ConfigID = "FireWisp", Mutation = "Shiny", Level = 1, Equipped = true }
+        }
+    },
+    Settings = {
+        AutoSellSludge = true,
+        MuteMusic = false,
+        TradeRequests = true,
+    }
+}
+
+return PlayerDataTemplate</code></pre>
+
+    <!-- Section 4 -->
+    <h2>4. Recipe Matching Algorithm</h2>
+    <pre><code class="language-lua">-- ReplicatedStorage/Shared/Modules/RecipeCalculator.lua
+local RecipesConfig = require(game.ReplicatedStorage.Shared.Configurations.RecipesConfig)
+
+local RecipeCalculator = {}
+
+function RecipeCalculator.DetermineOutcome(ingredientsTable)
+    -- ingredientsTable format: { Fire = 3, Frost = 2 }
+    local sortedKey = RecipeCalculator.GenerateKey(ingredientsTable)
+    
+    for recipeID, recipeData in pairs(RecipesConfig) do
+        if recipeData.RecipeKey == sortedKey then
+            return {
+                Success = true,
+                RecipeID = recipeID,
+                PotionData = recipeData
+            }
+        end
+    end
+    
+    -- Fallback sludge outcome if combination is invalid
+    return {
+        Success = false,
+        RecipeID = "Sludge",
+        PotionData = RecipesConfig["Sludge"]
+    }
+end
+
+function RecipeCalculator.GenerateKey(ingredientsTable)
+    local keys = {}
+    for elem, amount in pairs(ingredientsTable) do
+        if amount > 0 then
+            table.insert(keys, elem .. ":" .. tostring(amount))
+        end
+    end
+    table.sort(keys)
+    return table.concat(keys, "_")
+end
+
+return RecipeCalculator</code></pre>
+
+    <!-- Section 5 -->
+    <h2>5. Monetization Matrix</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Item / Pass</th>
+                <th>Type</th>
+                <th>Price (Robux)</th>
+                <th>Developer Implementation Hook</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Auto-Brew Master</strong></td>
+                <td>Gamepass</td>
+                <td>499 R$</td>
+                <td>Unlocks background auto-fill loop in <code>CauldronService</code></td>
+            </tr>
+            <tr>
+                <td><strong>+2 Brewing Slots</strong></td>
+                <td>Gamepass</td>
+                <td>299 R$</td>
+                <td>Sets max brewing slot override +2 in <code>PlayerData</code></td>
+            </tr>
+            <tr>
+                <td><strong>2x Gold Multiplier</strong></td>
+                <td>Gamepass</td>
+                <td>399 R$</td>
+                <td>Applies 2x multiplier on <code>GoldService.AwardGold()</code></td>
+            </tr>
+            <tr>
+                <td><strong>VIP Alchemist</strong></td>
+                <td>Gamepass</td>
+                <td>499 R$</td>
+                <td>Gives VIP Chat tag, VIP Golden Cauldron, Golden Wisp Pet</td>
+            </tr>
+            <tr>
+                <td><strong>1 Hr Production Skip</strong></td>
+                <td>Dev Product</td>
+                <td>49 R$</td>
+                <td>Simulates 3600 seconds of extractor yield immediately</td>
+            </tr>
+            <tr>
+                <td><strong>Super Luck Potion (15 min)</strong></td>
+                <td>Dev Product</td>
+                <td>79 R$</td>
+                <td>Applies 3x Shiny modifier to player's active status table</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Section 6: Master Roadmap -->
+    <h2>📅 6-Week Day-by-Day Master Development Roadmap</h2>
+    <p>This sprint schedule breaks down every single day of development over 6 weeks. Developers can check off items as they complete them!</p>
+
+    <!-- Week 1 -->
+    <div class="roadmap-week">
+        <div class="week-header" onclick="toggleWeek('w1')">
+            <span>WEEK 1: Core Engine & Data Infrastructure</span>
+            <span>Days 1 – 7</span>
+        </div>
+        <div class="week-content" id="w1">
+            <div class="day-box">
+                <div class="day-title">Day 1: DataStore Setup & ProfileService</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d1_1"><label for="d1_1">Install ProfileService in ServerScriptService/Server/Data.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d1_2"><label for="d1_2">Implement PlayerDataTemplate.lua schema and session locking.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d1_3"><label for="d1_3">Test player join/leave auto-save routines.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 2: Base Element Extraction Loop</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d2_1"><label for="d2_1">Build 3D Elemental Extractor crystal nodes (Fire, Frost, Earth).</label></div>
+                    <div class="task-item"><input type="checkbox" id="d2_2"><label for="d2_2">Implement manual click-to-mine RemoteEvent handlers.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d2_3"><label for="d2_3">Implement auto-extractor passive rate timer loop on server.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 3: Inventory & Currency Systems</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d3_1"><label for="d3_1">Build CurrencyManager (Gold, Elixir, Gems).</label></div>
+                    <div class="task-item"><input type="checkbox" id="d3_2"><label for="d3_2">Build Inventory backend for storing raw elements and crafted items.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d3_3"><label for="d3_3">Integrate FormatNumber module for 1K, 1M, 1B formatting.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 4: Single Cauldron Brewing & Recipe Engine</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d4_1"><label for="d4_1">Write RecipeCalculator.lua module in ReplicatedStorage.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d4_2"><label for="d4_2">Implement CauldronService crafting countdown timer.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d4_3"><label for="d4_3">Handle recipe discovery logic and Sludge fallback outcomes.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 5: Basic HUD Interface</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d5_1"><label for="d5_1">Design Top HUD Bar (Currencies, Level, Boost icons).</label></div>
+                    <div class="task-item"><input type="checkbox" id="d5_2"><label for="d5_2">Design Cauldron Slot UI (Show ingredients loaded & time remaining bar).</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Days 6 – 7: Testing & Code Refactoring</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d6_1"><label for="d6_1">Run stress tests on data saving during sudden disconnects.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d6_2"><label for="d6_2">Fix network throttling issues with RemoteEvents.</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Week 2 -->
+    <div class="roadmap-week">
+        <div class="week-header" onclick="toggleWeek('w2')">
+            <span>WEEK 2: Extractor Tycoon Upgrades & Rebirth Tree</span>
+            <span>Days 8 – 14</span>
+        </div>
+        <div class="week-content" id="w2">
+            <div class="day-box">
+                <div class="day-title">Day 8: Extractor Tier Progression</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d8_1"><label for="d8_1">Create Lightning, Void, and Astral extractor nodes.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d8_2"><label for="d8_2">Build upgrade purchasing UI for Extractor Level 1-100.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 9: Automated Conveyors & Distillers</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d9_1"><label for="d9_1">Create 3D conveyor belt models transporting glowing elemental ores.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d9_2"><label for="d9_2">Code client-side visual tweening for smooth conveyor motion.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 10: Rebirth Mechanics & Celestial Essence</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d10_1"><label for="d10_1">Write RebirthService.lua with exponential requirement formula.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d10_2"><label for="d10_2">Build Rebirth confirmation modal showing Celestial Essence payout.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 11: Celestial Skill Tree UI & Data Graph</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d11_1"><label for="d11_1">Design node graph UI for Celestial Tree (Automation, Alchemy, Capacity, Efficiency).</label></div>
+                    <div class="task-item"><input type="checkbox" id="d11_2"><label for="d11_2">Connect node unlock buttons to Celestial Essence expenditure.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 12: Skill Perk Backend Applications</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d12_1"><label for="d12_1">Implement Auto-Sell Sludge toggle.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d12_2"><label for="d12_2">Implement Auto-Fill Cauldron perk logic.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Days 13 – 14: Rebirth Economy Balancing</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d13_1"><label for="d13_1">Test play-through from 0 Gold to 1st Rebirth (Target: 15-20 minutes).</label></div>
+                    <div class="task-item"><input type="checkbox" id="d13_2"><label for="d13_2">Adjust upgrade price curves to prevent early-game bottlenecks.</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Week 3 -->
+    <div class="roadmap-week">
+        <div class="week-header" onclick="toggleWeek('w3')">
+            <span>WEEK 3: Server Mega-Cauldron & Community CCU Boosters</span>
+            <span>Days 15 – 21</span>
+        </div>
+        <div class="week-content" id="w3">
+            <div class="day-box">
+                <div class="day-title">Day 15: Central Hub Map & Mega Cauldron Model</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d15_1"><label for="d15_1">Build central server plaza map with giant glowing cauldron in center.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d15_2"><label for="d15_2">Add proximity prompt and interaction trigger for Mega Cauldron.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 16: Server Cauldron State Manager</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d16_1"><label for="d16_1">Create ServerCauldronService.lua to track current goal and server progress.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d16_2"><label for="d16_2">Implement automated goal rotation every 2 hours.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 17: MessagingService Integration</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d17_1"><label for="d17_1">Setup MessagingService to broadcast Super Luck Frenzy events to ALL live servers.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 18: Server Cauldron Contribution UI</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d18_1"><label for="d18_1">Build progress bar UI with 25%, 50%, and 100% milestone markers.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d18_2"><label for="d18_2">Add "Donate Required Potions" quick button.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 19: Global Server Multiplier Buff System</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d19_1"><label for="d19_1">Build ServerBoostController to display active server-wide luck/speed timers on HUD.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d19_2"><label for="d19_2">Create screen banner notifications when Super Luck Frenzy activates.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Days 20 – 21: Multi-Player Cauldron Stress Testing</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d20_1"><label for="d20_1">Test 12+ players simultaneously contributing potions to mega cauldron.</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Week 4 -->
+    <div class="roadmap-week">
+        <div class="week-header" onclick="toggleWeek('w4')">
+            <span>WEEK 4: Familiar Spirits & Pet Gacha Engine</span>
+            <span>Days 22 – 28</span>
+        </div>
+        <div class="week-content" id="w4">
+            <div class="day-box">
+                <div class="day-title">Day 22: Pet Data & Equipment Backend</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d22_1"><label for="d22_1">Write PetService.lua (Equip/Unequip, Max Equip Slots, Stat recalculation).</label></div>
+                    <div class="task-item"><input type="checkbox" id="d22_2"><label for="d22_2">Define FamiliarsConfig.lua with drop rates and stats.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 23: 3D Egg Hatching Cutscene</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d23_1"><label for="d23_1">Create viewport / camera tween animation for opening Alchemic Eggs.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d23_2"><label for="d23_2">Implement Auto-Hatch and Triple-Hatch toggles.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 24: Pet Follower AI (Rigging & Movement)</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d24_1"><label for="d24_1">Code client-side BodyPosition / AlignPosition hovering pet follower system.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 25: Pet Mutations & Shaders</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d25_1"><label for="d25_1">Create Shiny (Gold particle aura), Shadow (Purple void smoke), and Rainbow shader variants.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 26: Pet Stat Multiplier Integration</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d26_1"><label for="d26_1">Hook pet stats into elemental extraction speed and cauldron duration timers.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Days 27 – 28: Pet Inventory & Fuse Mechanics</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d27_1"><label for="d27_1">Build Pet Inventory UI grid (Filter by tier, rarity, mutation).</label></div>
+                    <div class="task-item"><input type="checkbox" id="d27_2"><label for="d27_2">Implement 5-Pet Fuse system (Combine 5 identical pets -> 1 Shiny pet).</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Week 5 -->
+    <div class="roadmap-week">
+        <div class="week-header" onclick="toggleWeek('w5')">
+            <span>WEEK 5: Monetization & Player Trading Plaza</span>
+            <span>Days 29 – 35</span>
+        </div>
+        <div class="week-content" id="w5">
+            <div class="day-box">
+                <div class="day-title">Day 29: ProcessReceipt Handler (Dev Products)</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d29_1"><label for="d29_1">Write secure MarketplaceService.ProcessReceipt handler on server.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d29_2"><label for="d29_2">Implement instant payout for Time Skips, Luck Boosts, and Gem Packs.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 30: Gamepass Purchasing & Perks</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d30_1"><label for="d30_1">Hook Auto-Brew, 2x Gold, VIP, and Extra Slot Gamepass listeners.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d30_2"><label for="d30_2">Build in-game Shop UI with Robux purchase prompts.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 31: Trading Plaza Teleportation</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d31_1"><label for="d31_1">Set up separate Trading Hub place ID & TeleportService portal.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 32: Secure Player-to-Player Trading Engine</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d32_1"><label for="d32_1">Build TradeService.lua with two-step trade confirmation window.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d32_2"><label for="d32_2">Implement countdown timer during trade lock to prevent scamming.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 33: Anti-Dupe & Trade Verification Logs</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d33_1"><label for="d33_1">Add UUID verification on all traded items before finalizing transactions.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Days 34 – 35: Monetization & Trade Audit</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d34_1"><label for="d34_1">Test purchases with test Robux to ensure zero data loss.</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Week 6 -->
+    <div class="roadmap-week">
+        <div class="week-header" onclick="toggleWeek('w6')">
+            <span>WEEK 6: Visual Polish, Audio, Onboarding & Launch</span>
+            <span>Days 36 – 42</span>
+        </div>
+        <div class="week-content" id="w6">
+            <div class="day-box">
+                <div class="day-title">Day 36: Brewing Particle Effects & Liquid Shaders</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d36_1"><label for="d36_1">Add bubble particles, glowing cauldron fluid tweens, and sound effects.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d36_2"><label for="d36_2">Add UI button click SFX and level-up fanfare sounds.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 37: Recipe Codex & Discovery Broadcasts</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d37_1"><label for="d37_1">Polished Codex UI showcasing all unlocked potions & masteries.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d37_2"><label for="d37_2">Add server wide chat banner for legendary discoveries.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 38: Tutorial & New Player Onboarding Flow</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d38_1"><label for="d38_1">Build guided 5-step arrow tutorial (Extract -> Distill -> Brew -> Sell -> First Upgrade).</label></div>
+                    <div class="task-item"><input type="checkbox" id="d38_2"><label for="d38_2">Award starter gift egg upon tutorial completion.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 39: Memory Optimization & StreamingEnabled</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d39_1"><label for="d39_1">Configure StreamingEnabled for low-end mobile device performance.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d39_2"><label for="d39_2">Audit UI memory usage and destroy unneeded tween objects.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Day 40: Closed Beta Playtest (20+ Players)</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d40_1"><label for="d40_1">Host 2-hour playtest session with community testers.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d40_2"><label for="d40_2">Collect analytics on D1 retention and average playtime.</label></div>
+                </div>
+            </div>
+            <div class="day-box">
+                <div class="day-title">Days 41 – 42: Final Bug Fixing & Official Roblox Launch! 🚀</div>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" id="d41_1"><label for="d41_1">Fix high-priority bugs reported during beta playtest.</label></div>
+                    <div class="task-item"><input type="checkbox" id="d41_2"><label for="d41_2">Publish main game place, update game icon/thumbnails, and turn ON public access!</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+    hljs.highlightAll();
+
+    function toggleWeek(id) {
+        const content = document.getElementById(id);
+        if (content.style.display === "none") {
+            content.style.display = "block";
+        } else {
+            content.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
